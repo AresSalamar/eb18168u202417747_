@@ -11,8 +11,10 @@ public static class ModelBuilderExtensions
     {
         foreach (var entity in builder.Model.GetEntityTypes())
         {
+            // Owned value objects share their owner's table and primary key.
+            if (entity.IsOwned()) continue;
             var table = entity.GetTableName();
-            if (!entity.IsOwned() && !string.IsNullOrEmpty(table))
+            if (!string.IsNullOrEmpty(table))
                 entity.SetTableName(table.Pluralize(false).Underscore());
             foreach (var property in entity.GetProperties())
             {
