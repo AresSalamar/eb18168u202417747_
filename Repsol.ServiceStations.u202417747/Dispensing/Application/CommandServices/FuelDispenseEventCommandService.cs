@@ -11,9 +11,15 @@ using Repsol.ServiceStations.u202417747.Dispensing.Domain.Repositories;
 using Repsol.ServiceStations.u202417747.Dispensing.Domain.Services;
 namespace Repsol.ServiceStations.u202417747.Dispensing.Application.CommandServices;
 
+/// <summary>Coordinates validation, persistence and event publication in a single transaction.</summary>
+/// <remarks>Post-exam comparison prepared with ChatGPT for Kevin Salazar Marquina.</remarks>
 public sealed class FuelDispenseEventCommandService(IFuelDispenseEventRepository repository,
     IUnitOfWork unitOfWork, ExternalStationsService stations, AppDbContext context) : IFuelDispenseEventCommandService
 {
+    /// <summary>Creates the dispense and publishes its event atomically.</summary>
+    /// <param name="command">The validated creation request.</param>
+    /// <param name="cancellationToken">Request cancellation token.</param>
+    /// <returns>The stored dispense or a business validation failure.</returns>
     public async Task<Result<FuelDispenseEvent>> Handle(CreateFuelDispenseEventCommand command, CancellationToken cancellationToken)
     {
         FuelDispenseEvent entity;

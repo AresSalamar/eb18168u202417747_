@@ -1,8 +1,10 @@
 # Repsol Service Stations
 
-En este proyecto consulto surtidores y registro despachos de combustible mediante una API REST.
+Post-exam comparison, prepared with ChatGPT for Kevin Salazar Marquina. This is a study reference, not the submitted exam.
 
-## Estructura
+I use this project to review how a REST API lists fuel pump stations and records fuel dispense events using C#, .NET 10 and MySQL.
+
+## Structure
 
 ```text
 Repsol.ServiceStations.u202417747/
@@ -20,11 +22,13 @@ Repsol.ServiceStations.u202417747/
 └── Program.cs
 ```
 
-El directorio `Shared/` de la raíz conserva el código original como referencia.
+The root Shared folder preserves the original Learning Center reference and is not compiled into the API.
 
-## Ejecución
+## Run locally
 
-Configurar la conexión MySQL en `appsettings.json` o con una variable de entorno local. Ejecutar `dotnet run --project Repsol.ServiceStations.u202417747` y abrir `/swagger`.
+Configure MySQL with the Repsol database and supply the local connection string through user secrets or the ConnectionStrings__DefaultConnection environment variable. Open the solution in Rider, restore packages, run the project and open /swagger.
 
-- GET `/api/v1/fuel-pump-stations`
-- POST `/api/v1/fuel-dispense-events`
+- GET /api/v1/fuel-pump-stations
+- POST /api/v1/fuel-dispense-events
+
+See COMPARISON.md for changes and verification limits.

@@ -17,6 +17,9 @@ public static class ResponseMessages
             "StartedAt cannot be in the future" => "La fecha no puede ser futura",
             "Invalid StartedAt format" => "Formato de fecha inválido",
             "Dispense already exists" => "El despacho ya existe",
+            "Invalid request body" => "Cuerpo de solicitud inválido",
+            "Unexpected server error" => "Error interno del servidor",
+            "Concurrent operation; retry the request" => "Operación concurrente; reintente la solicitud",
             _ => message
         } : message;
 }

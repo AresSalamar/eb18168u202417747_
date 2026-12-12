@@ -3,6 +3,8 @@ using Repsol.ServiceStations.u202417747.Dispensing.Domain.Model.Commands;
 using Repsol.ServiceStations.u202417747.Dispensing.Domain.Model.ValueObjects;
 namespace Repsol.ServiceStations.u202417747.Dispensing.Domain.Model.Aggregates;
 
+/// <summary>Represents a validated fuel dispense operation and its calculated charge.</summary>
+/// <remarks>Post-exam comparison prepared with ChatGPT for Kevin Salazar Marquina.</remarks>
 public sealed class FuelDispenseEvent : AuditableEntity
 {
     public Guid DispenseId { get; private set; }

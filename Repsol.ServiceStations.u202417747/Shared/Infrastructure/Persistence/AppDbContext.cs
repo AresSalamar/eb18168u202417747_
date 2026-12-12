@@ -1,9 +1,12 @@
 using Microsoft.EntityFrameworkCore;
+using Repsol.ServiceStations.u202417747.Shared.Infrastructure.Persistence.Configuration;
 using Repsol.ServiceStations.u202417747.Shared.Domain.Model;
 using Repsol.ServiceStations.u202417747.Stations.Domain.Model.Aggregates;
 using Repsol.ServiceStations.u202417747.Dispensing.Domain.Model.Aggregates;
 namespace Repsol.ServiceStations.u202417747.Shared.Infrastructure.Persistence;
 
+/// <summary>Maps the Repsol aggregates and maintains internal audit timestamps.</summary>
+/// <remarks>Post-exam comparison prepared with ChatGPT for Kevin Salazar Marquina.</remarks>
 public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
     public DbSet<FuelPumpStation> FuelPumpStations => Set<FuelPumpStation>();
@@ -47,6 +50,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
             entity.Property(x => x.UpdatedAt).HasColumnName("updated_at");
             entity.Ignore(x => x.TotalAmountCharged);
         });
+        builder.UsePhysicalNaming();
     }
 
     public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default)

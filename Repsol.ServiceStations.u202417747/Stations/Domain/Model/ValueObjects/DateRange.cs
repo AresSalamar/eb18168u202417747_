@@ -1,5 +1,7 @@
 namespace Repsol.ServiceStations.u202417747.Stations.Domain.Model.ValueObjects;
 
+/// <summary>Represents an inclusive calibration date interval.</summary>
+/// <remarks>Post-exam comparison prepared with ChatGPT for Kevin Salazar Marquina.</remarks>
 public sealed record DateRange
 {
     public DateOnly StartDate { get; private set; }

@@ -1,12 +1,12 @@
 using Repsol.ServiceStations.u202417747.Shared.Domain.Events;
-using Repsol.ServiceStations.u202417747.Stations.Application.EventHandlers;
+using Cortex.Mediator;
 using Repsol.ServiceStations.u202417747.Stations.Domain.Model.ValueObjects;
 using Repsol.ServiceStations.u202417747.Stations.Domain.Repositories;
 using Repsol.ServiceStations.u202417747.Stations.Interfaces.ACL;
 namespace Repsol.ServiceStations.u202417747.Stations.Application.ACL;
 
 public sealed class StationsContextFacade(IFuelPumpStationRepository repository,
-    DispenseStartedEventHandler handler) : IStationsContextFacade
+    IMediator mediator) : IStationsContextFacade
 {
     public async Task<string?> CheckAvailabilityAsync(int stationId, CancellationToken cancellationToken)
     {
@@ -17,6 +17,6 @@ public sealed class StationsContextFacade(IFuelPumpStationRepository repository,
         return station.CanAcceptDispense() ? null : "Fuel pump station is busy";
     }
 
-    public Task HandleAsync(DispenseStartedEvent domainEvent, CancellationToken cancellationToken) =>
-        handler.Handle(domainEvent, cancellationToken);
+    public async Task HandleAsync(DispenseStartedEvent domainEvent, CancellationToken cancellationToken) =>
+        await mediator.PublishAsync(domainEvent, cancellationToken);
 }
