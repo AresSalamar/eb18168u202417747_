@@ -1,18 +1,19 @@
+using Campus.Api.Shared.Domain.Repositories;
 using Campus.Api.Enrollments.Application;
 using Campus.Api.Enrollments.Domain;
-using Campus.Api.Persistence;
+using Campus.Api.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration;
 using Microsoft.EntityFrameworkCore;
 
 namespace Campus.Api.Enrollments.Infrastructure;
 
-public class EnrollmentRepository(CampusDbContext db) : IEnrollmentRepository
+public class EnrollmentRepository(AppDbContext db, IUnitOfWork unitOfWork) : IEnrollmentRepository
 {
     public async Task<bool> TrySaveAsync(Enrollment enrollment, CancellationToken ct)
     {
         db.Add(enrollment);
         try
         {
-            await db.SaveChangesAsync(ct);
+            await unitOfWork.CompleteAsync(ct);
             return true;
         }
         catch (DbUpdateException)
@@ -25,3 +26,4 @@ public class EnrollmentRepository(CampusDbContext db) : IEnrollmentRepository
         }
     }
 }
+

@@ -2,9 +2,9 @@ using Campus.Api.Catalog.Domain;
 using Campus.Api.Enrollments.Domain;
 using Microsoft.EntityFrameworkCore;
 
-namespace Campus.Api.Persistence;
+namespace Campus.Api.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration;
 
-public class CampusDbContext(DbContextOptions<CampusDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
 {
     protected override void OnModelCreating(ModelBuilder model)
     {
@@ -22,3 +22,4 @@ public class CampusDbContext(DbContextOptions<CampusDbContext> options) : DbCont
         enrollments.HasIndex(e => new { e.CourseId, e.StudentCode }).IsUnique();
     }
 }
+
