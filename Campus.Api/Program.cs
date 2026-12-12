@@ -1,6 +1,8 @@
 using Campus.Api.Catalog.Application;
 using Campus.Api.Catalog.Infrastructure;
 using Campus.Api.Catalog.Interfaces;
+using Campus.Api.Enrollments.Application;
+using Campus.Api.Enrollments.Infrastructure;
 using Campus.Api.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
@@ -19,6 +21,9 @@ builder.Services.AddDbContext<CampusDbContext>(options =>
 builder.Services.AddScoped<ICourseRepository, CourseRepository>();
 builder.Services.AddScoped<ICourseQueryService, CourseQueryService>();
 builder.Services.AddScoped<ICatalogFacade, CatalogFacade>();
+builder.Services.AddScoped<ICourseLookup, CatalogAdapter>();
+builder.Services.AddScoped<IEnrollmentRepository, EnrollmentRepository>();
+builder.Services.AddScoped<IEnrollmentCommandService, EnrollmentCommandService>();
 
 var app = builder.Build();
 using (var scope = app.Services.CreateScope())
