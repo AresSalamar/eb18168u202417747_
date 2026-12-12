@@ -1,0 +1,22 @@
+@api = http://localhost:5278/api/v1
+
+### 1. Lista los cursos (200)
+GET {{api}}/courses
+
+### 2. Crea una matrícula (201). Repite la misma petición para obtener 409.
+POST {{api}}/enrollments
+Content-Type: application/json
+
+{"courseId":1,"studentCode":"u202612345"}
+
+### 3. Curso inexistente (404)
+POST {{api}}/enrollments
+Content-Type: application/json
+
+{"courseId":999,"studentCode":"u202612345"}
+
+### 4. Código incorrecto (400)
+POST {{api}}/enrollments
+Content-Type: application/json
+
+{"courseId":1,"studentCode":"abc"}
