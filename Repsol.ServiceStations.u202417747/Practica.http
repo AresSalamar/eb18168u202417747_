@@ -1,0 +1,22 @@
+@host = http://localhost:5045
+
+GET {{host}}/api/v1/fuel-pump-stations
+Accept: application/json
+
+###
+POST {{host}}/api/v1/fuel-dispense-events
+Content-Type: application/json
+Accept-Language: en-US
+
+{
+  "pumpStationId": 1,
+  "volumeInLiters": 10,
+  "unitPricePerLiter": 5.25,
+  "attendantCode": "ATT001",
+  "dispenseStatus": "InProgress",
+  "startedAt": "2026-12-12 07:00:00"
+}
+
+###
+GET {{host}}/api/v1/fuel-pump-stations
+Accept: application/json
